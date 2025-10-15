@@ -1,7 +1,12 @@
 from PartA import *
 import sys
 
-# Runtime Complexity: O(n + m) where n and m are the number of unique tokens in the two files. Each token from the first is compared against the second.
+# Runtime Complexity: O(n log n + m log m) where n and m are the number of unique tokens in the two files. Each token from the first is compared against the second.
+
+# Tokenizing both files is O(n + m) where n and m are the number of tokens in each file.
+# Converting to sets is O(n + m)
+# Sorting unique tokens is O(n log n + m log m)
+# Intersecting sorted lists is O(n + m)
 def intersect(file1, file2):
     try:
         # Tokenize both files
@@ -15,9 +20,6 @@ def intersect(file1, file2):
     set1 = sorted(set(tokens1))
     set2 = sorted(set(tokens2))
 
-    # Presort the token lists
-    print(set1)
-    print(set2)
     # Compute intersection
     common_tokens = []
     i, j = 0, 0
@@ -31,13 +33,8 @@ def intersect(file1, file2):
         else:
             j += 1
 
+    print(f"Common tokens: Reached end")
     return len(common_tokens)
-
-# Overall Runtime Complexity:
-# Tokenization: O(n + m) because of reading two files
-# Converting to sets: O(n + m)
-# Sorting unique tokens: O(n log n + m log m)
-# Intersect: O(n + m)
 
 # Overall: O(n log n + m log m) where n and m are the number of tokens in file1 and file2 respectively.
 if __name__ == "__main__":
